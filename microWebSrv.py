@@ -550,10 +550,10 @@ class MicroWebSrv :
 
         # ------------------------------------------------------------------------
 
-        def _write(self, data, strEncoding='ISO-8859-1') :
+        def _write(self, data) :
             if data :
                 if type(data) == str :
-                    data = data.encode(strEncoding)
+                    data = data.encode('utf-8')
                 data = memoryview(data)
                 while data :
                     n = self._client._socketfile.write(data)
